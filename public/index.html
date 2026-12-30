@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Predictor</title>
+  <meta name="description" content="Upload your resume and job description to get an AI-powered suitability score, shortlisting prediction, missing skills, and improvement suggestions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="AI Resume Predictor home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 3H14L19 8V21H7V3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M14 3V8H19" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M10 13L11.5 14.5L14.5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12.2" cy="13" r="3.2" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+        </span>
+        <span class="brand-name">AI Resume <span class="brand-accent">Predictor</span></span>
+      </a>
+      <div class="header-badge">
+        <span class="badge-dot"></span>
+        Smart shortlisting insights
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="hero">
+      <p class="eyebrow">AI-powered resume screening</p>
+      <h1>Know where your resume <span class="text-gradient">stands</span>.</h1>
+      <p class="hero-sub">Upload your resume and a job description to get an instant suitability score, shortlisting prediction, missing skills, and a clear improvement plan.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel input-panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-step">Step 1</p>
+            <h2>Upload your details</h2>
+            <p class="panel-desc">We compare your resume against the role requirements and show what matters most.</p>
+          </div>
+        </div>
+
+        <form id="analyzeForm" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="resumeInput">
+              <span class="label-title">Resume <span class="req">*</span></span>
+              <span class="label-hint">PDF, DOCX, or TXT (max 5 MB)</span>
+            </label>
+            <div class="dropzone" id="resumeDropzone" tabindex="0" role="button" aria-label="Upload resume file">
+              <input type="file" id="resumeInput" name="resume" accept=".pdf,.docx,.doc,.txt" hidden />
+              <div class="dropzone-idle" id="resumeIdle">
+                <div class="dropzone-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4M12 4L7.5 8.5M12 4L16.5 8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17V19H20V17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </div>
+                <div>
+                  <p class="dropzone-title"><span class="link-like">Click to upload</span> or drag and drop</p>
+                  <p class="dropzone-sub">Your resume stays private and is analyzed only for this session.</p>
+                </div>
+              </div>
+              <div class="file-selected" id="resumeSelected" style="display:none;">
+                <div class="file-selected-left">
+                  <div class="file-badge" id="resumeBadge">PDF</div>
+                  <div class="file-meta">
+                    <p class="file-name" id="resumeName">resume.pdf</p>
+                    <p class="file-size" id="resumeSize">0 KB</p>
+                  </div>
+                </div>
+                <button type="button" class="icon-btn" id="removeResume" aria-label="Remove resume">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label class="field-label" for="jdText">
+                <span class="label-title">Job Description <span class="req">*</span></span>
+                <span class="label-hint">Paste the JD or upload a file</span>
+              </label>
+              <button type="button" class="ghost-btn" id="sampleJdBtn">Use sample JD</button>
+            </div>
+            <textarea id="jdText" name="jobDescription" class="textarea" rows="8" placeholder="Paste the job title, responsibilities, required skills, and qualifications here..."></textarea>
+            <div class="jd-file-row">
+              <label class="jd-file-label" for="jdFileInput">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H7C5.895 2 5 2.895 5 4V20C5 21.105 5.895 22 7 22H17C18.105 22 19 21.105 19 20V7L14 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2V7H19" stroke="currentColor" stroke-width="1.6"/></svg>
+                <span>Or upload JD file</span>
+              </label>
+              <input type="file" id="jdFileInput" name="jdFile" accept=".pdf,.docx,.doc,.txt" hidden />
+              <span class="jd-file-name" id="jdFileName">No file chosen</span>
+              <button type="button" class="icon-btn small" id="removeJdFile" aria-label="Remove JD file" style="display:none;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="formError" class="form-error" role="alert" aria-live="polite" style="display:none;"></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="analyzeBtn">
+              <span class="btn-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12.5L10 17.5L19 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="btn-text">Analyze Resume</span>
+            </button>
+            <button type="button" class="btn-secondary" id="resetBtn">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel results-panel" id="resultsPanel">
+        <div class="panel-header results-header">
+          <div>
+            <p class="panel-step">Step 2</p>
+            <h2>Your prediction</h2>
+            <p class="panel-desc">A clear view of how well your resume matches the role.</p>
+          </div>
+          <div class="analyzed-meta" id="analyzedMeta" style="display:none;"></div>
+        </div>
+
+        <div id="resultsPlaceholder" class="results-placeholder">
+          <div class="placeholder-illustration" aria-hidden="true">
+            <svg width="72" height="72" viewBox="0 0 24 24" fill="none"><path d="M9 3H15L20 8V21H9V3Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M15 3V8H20" stroke="currentColor" stroke-width="1.2"/><path d="M5 7H7M5 11H7M5 15H7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M12 14.5L13.2 15.7L15.8 13.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.8" cy="14.2" r="2.8" stroke="currentColor" stroke-width="1.1"/></svg>
+          </div>
+          <h3>Results will appear here</h3>
+          <p>Upload a resume, add a job description, and click <strong>Analyze Resume</strong> to see your score and personalized suggestions.</p>
+          <div class="placeholder-pills">
+            <span class="pill">Suitability score</span>
+            <span class="pill">Missing skills</span>
+            <span class="pill">Improvement tips</span>
+          </div>
+        </div>
+
+        <div id="resultsLoading" class="results-loading" style="display:none;">
+          <div class="loading-score-skeleton">
+            <div class="skeleton skeleton-ring"></div>
+            <div class="skeleton-lines">
+              <div class="skeleton skeleton-line" style="width:60%"></div>
+              <div class="skeleton skeleton-line" style="width:85%"></div>
+              <div class="skeleton skeleton-line" style="width:45%"></div>
+            </div>
+          </div>
+          <div class="skeleton skeleton-block"></div>
+          <div class="skeleton skeleton-block"></div>
+          <p class="loading-text"><span class="spinner"></span>Analyzing your resume against the job description...</p>
+        </div>
+
+        <div id="resultsContent" class="results-content" style="display:none;">
+          <div class="score-card">
+            <div class="score-visual">
+              <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="score-ring-track" cx="60" cy="60" r="52" />
+                <circle class="score-ring-fill" id="scoreRing" cx="60" cy="60" r="52" />
+              </svg>
+              <div class="score-inner">
+                <span class="score-number" id="scoreNumber">0</span>
+                <span class="score-label">/ 100</span>
+              </div>
+            </div>
+            <div class="score-details">
+              <p class="score-overline">Suitability score</p>
+              <div class="prediction-badge" id="predictionBadge">
+                <span class="prediction-dot"></span>
+                <span id="predictionText">-</span>
+              </div>
+              <p class="prediction-desc" id="predictionDesc"></p>
+              <div class="score-stats">
+                <div class="mini-stat">
+                  <span class="mini-stat-value" id="statMatched">0</span>
+                  <span class="mini-stat-label">Skills matched</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-value" id="statMissing">0</span>
+                  <span class="mini-stat-label">Skills missing</span>
+                </div>
+                <div class="mini-stat">
+                  <span class="mini-stat-value" id="statSections">0</span>
+                  <span class="mini-stat-label">Sections found</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-block">
+            <div class="block-header">
+              <h3>Score breakdown</h3>
+              <p class="block-sub">How each factor contributed to your score.</p>
+            </div>
+            <div class="breakdown-list" id="breakdownList"></div>
+          </div>
+
+          <div class="result-grid">
+            <div class="result-block">
+              <div class="block-header">
+                <h3><span class="block-icon block-icon-green" aria-hidden="true">&#10003;</span> Matched skills</h3>
+                <p class="block-sub">Skills from the JD found in your resume.</p>
+              </div>
+              <div class="chips" id="matchedSkills"></div>
+            </div>
+            <div class="result-block">
+              <div class="block-header">
+                <h3><span class="block-icon block-icon-amber" aria-hidden="true">!</span> Missing skills</h3>
+                <p class="block-sub">Skills to add or highlight for this role.</p>
+              </div>
+              <div class="chips" id="missingSkills"></div>
+            </div>
+          </div>
+
+          <div class="result-block suggestion-block">
+            <div class="block-header">
+              <h3>
+                <span class="block-icon block-icon-blue" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3V5M12 19V21M4.2 7.2L5.6 8.6M18.4 15.4L19.8 16.8M3 12H5M19 12H21M4.2 16.8L5.6 15.4M18.4 8.6L19.8 7.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/></svg>
+                </span>
+                Top improvement suggestion
+              </h3>
+            </div>
+            <p class="suggestion-main" id="suggestionMain"></p>
+            <ul class="suggestion-list" id="suggestionList"></ul>
+          </div>
+
+          <div class="result-block">
+            <div class="block-header">
+              <h3>Resume highlights</h3>
+            </div>
+            <ul class="highlights-list" id="highlightsList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><span class="footer-brand">AI Resume Predictor</span> &mdash; built to help you apply with confidence.</p>
+      <p class="footer-note">Scores are generated using skill-matching and resume-structure analysis. Always tailor your resume for each role.</p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
